@@ -13,8 +13,20 @@ from flask import Flask
 
 app = Flask(__name__)
 
+#Created two routes home and about
+@app.route("/")
+def home():
+    return "<h1>Home</h1><p>Welcome!</p><a href='/about'>About me</a> | <a href='/hobbies'>My hobbies</a>"
 
-# Type the two routes (home and about) from the guide here.
+
+@app.route("/about")
+def about():
+    return "<h1>About</h1><p>I am learning Flask.</p><a href='/'>Home</a>"
+
+
+@app.route("/hobbies")
+def hobbies():
+    return "<h1>Hobbies</h1><p>I enjoy reading, coding, and listening to music.</p><a href='/'>Home</a>"
 
 
 if __name__ == "__main__":
